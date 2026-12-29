@@ -1,0 +1,38 @@
+# Copy to config.toml and edit.
+[candidate]
+name = "Roopchand"
+email = "you@example.com"
+phone = "+91-0000000000"
+resume_text = "profile/resume.md"    # used for scoring
+resume_file = "profile/resume.pdf"   # uploaded to application forms
+
+[search]
+title_include = ["intern", "trainee", "graduate", "junior", "associate", "software engineer", "developer"]
+title_exclude = ["senior", "staff", "principal", "lead", "manager", "director"]
+locations = ["india", "bengaluru", "bangalore", "hyderabad", "pune", "chennai", "gurugram", "noida", "mumbai", "remote"]
+
+[scoring]
+model = "claude-opus-5-6"
+shortlist_score = 70
+max_scored_per_day = 40
+
+[apply]
+mode = "assisted"        # "assisted" or "auto" (career pages only)
+auto_min_score = 85
+daily_limit = 10
+
+[companies]
+# The slug from a company's careers URL, e.g. boards.greenhouse.io/<slug>
+greenhouse = []
+lever = []
+ashby = []
+
+[email_alerts]
+enabled = false
+imap_host = "imap.gmail.com"
+user = "you@example.com"   # password comes from JOBASSIST_EMAIL_PASSWORD in .env
+days_back = 2
+
+[report]
+email_to_self = false
+smtp_host = "smtp.gmail.com"

@@ -1,0 +1,9 @@
+.env
+config.toml
+.venv/
+data/
+reports/
+profile/resume.*
+!profile/resume.example.md
+__pycache__/
+.DS_Store
