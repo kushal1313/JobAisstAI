@@ -1,4 +1,5 @@
 """Offline tests: no network, no API key, no browser. Sample data only."""
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -25,6 +26,14 @@ class PipelineTest(unittest.TestCase):
         jobs = sources.links_from_html(EMAIL)
         self.assertEqual([j["source"] for j in jobs], ["linkedin", "naukri"])
         self.assertEqual(jobs[0]["url"], "https://www.linkedin.com/jobs/view/123")
+
+    def test_env_quotes_are_stripped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, ".env").write_text("A=\"one\"\nB='two'\nC=three\nD=\"\"\n")
+            Path(tmp, "config.toml").write_text("")
+            with mock.patch.object(config, "ROOT", Path(tmp)), mock.patch.dict("os.environ", {}, clear=True):
+                config.load()
+                self.assertEqual(dict(os.environ), {"A": "one", "B": "two", "C": "three"})
 
     def test_filter(self):
         self.assertTrue(score.passes_filter(job("u", "Developer Intern"), SEARCH))

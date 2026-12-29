@@ -7,7 +7,7 @@ resume_text = "profile/resume.md"    # used for scoring
 resume_file = "profile/resume.pdf"   # uploaded to application forms
 
 [search]
-title_include = ["intern", "trainee", "graduate", "junior", "associate", "software engineer", "developer"]
+title_include = ["intern", "trainee", "graduate", "junior", "associate", "software engineer", "developer", "sde", "ai engineer", "generative ai", "genai", "machine learning", "ml engineer"]
 title_exclude = ["senior", "staff", "principal", "lead", "manager", "director"]
 locations = ["india", "bengaluru", "bangalore", "hyderabad", "pune", "chennai", "gurugram", "noida", "mumbai", "remote"]
 

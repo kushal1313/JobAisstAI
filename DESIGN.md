@@ -63,6 +63,6 @@ The scoring prompt tells Claude to use only facts from your resume. Read cover n
 Later ideas: per-job resume variants, interview-question preparation from the job description, a small web dashboard.
 
 ## 8. Limits of this version
-- Alert emails carry a title and link, not the full description, so those scores are rough. Paste the description with `add` for jobs you care about.
+- Alert emails carry a title and link, not the full description, so those scores are rough. `add` takes a full description, but only for a URL that is not already tracked.
 - Form filling is tested on mock forms. On live pages only field detection was checked, on one form per system; nothing was filled or submitted. Dropdowns and custom questions are left for you.
-- AI scoring is tested against a local stand-in, not the live Claude API.
+- Automated tests score against a local stand-in, not the live Claude API.
